@@ -3,7 +3,8 @@ updates:
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
+      day: "monday"
     open-pull-requests-limit: 0
     cooldown:
       default-days: 3
@@ -15,14 +16,16 @@ updates:
       prefix-development: "chore(deps):"
     assignees:
       - "matteovivona"
-    reviewers:
-      - "matteovivona"
-      - "alemagio"
 
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
+      day: "monday"
+    groups:
+      weekly-actions:
+        applies-to: version-updates
+        patterns: ["*"]
     cooldown:
       default-days: 3
       semver-major-days: 7
@@ -31,6 +34,4 @@ updates:
     commit-message:
       prefix: "chore(actions)"
     assignees:
-      - "matteovivona"
-    reviewers:
       - "matteovivona"
