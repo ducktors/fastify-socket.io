@@ -12,7 +12,6 @@ env:
   GH_TOKEN: ${{ secrets.DUCKTORS_PAT }}
   GITHUB_TOKEN: ${{ secrets.DUCKTORS_PAT }}
   NPM_TOKEN: ${{ secrets.MAGIO_NPM_TOKEN }}
-  PNPM_VERSION: 10.22.0
 
 jobs:
   release:
@@ -36,14 +35,12 @@ jobs:
           node-version-file: ".nvmrc"
 
       - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
-        with:
-          version: ${{env.PNPM_VERSION}}
 
       - name: Get pnpm store directory
         id: pnpm-cache
         shell: bash
         run: |
-          echo "STORE_PATH=$(pnpm store path)" >> $GITHUB_OUTPUT
+          echo "STORE_PATH=$(pnpm store path)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
         name: Setup pnpm cache
